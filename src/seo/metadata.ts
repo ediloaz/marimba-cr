@@ -23,9 +23,10 @@ export interface PageSeo {
   readonly image?: string;
 }
 
-/** `Title · Site`, or the title alone when it already names the site. */
+/** `Title · Site`, or the title alone when it already names the site or is the site's own SEO title. */
 export function pageTitle(title: string): string {
-  const { locale, name } = siteConfig;
+  const { locale, name, seo } = siteConfig;
+  if (title === seo.title) return title;
   const named = title
     .toLocaleLowerCase(locale)
     .includes(name.toLocaleLowerCase(locale));

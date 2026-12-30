@@ -43,25 +43,25 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "Ediloaz Toolkit",
-  shortName: "Toolkit",
-  slug: "ediloaz-toolkit-template",
+  name: "Marimba de bolsillo",
+  shortName: "Marimba de bolsillo",
+  slug: "marimba-cr",
   description:
-    "Plantilla para crear herramientas web rápidas, accesibles y fáciles de mantener.",
-  url: "https://ediloaz-toolkit-template.vercel.app",
+    "Tocá una marimba virtual gratis desde el celular o la compu, grabá tu ritmo y compartilo por WhatsApp.",
+  url: "https://marimba.ediloaz.com",
   locale: "es-CR",
   country: "CR",
   author: { name: "Edisson López", url: "https://ediloaz.com" },
-  repositoryUrl: "https://github.com/ediloaz/ediloaz-toolkit-template",
+  repositoryUrl: "https://github.com/ediloaz/marimba-cr",
   seo: {
-    title: "Ediloaz Toolkit Template: base para herramientas web",
+    title: "Marimba virtual online | Tocá gratis desde tu celular",
     description:
-      "Plantilla de Next.js para crear herramientas web rápidas, accesibles y con buen SEO, lista para personalizar.",
+      "Marimba virtual gratis: tocala con el teclado, el mouse o los dedos desde tu celular. Grabá tu ritmo y compartilo por WhatsApp. Hecha en Costa Rica.",
     indexing: false,
   },
   footerLinks: [{ label: "Más herramientas", href: "https://ediloaz.com" }],
   features: { themeToggle: true, share: true },
-  theme: { primaryColor: "#0f766e" },
+  theme: { primaryColor: "#b45309" },
 };
 
 /** Host of the production URL, e.g. `tool.example.com`. */

@@ -323,9 +323,8 @@ describe("memory", () => {
 describe("sharing", () => {
   test("the WhatsApp link carries the message and the take", () => {
     render(<MarimbaApp />);
-    const whatsapp = document.querySelector("a.share-whatsapp");
-    expect(whatsapp?.getAttribute("aria-disabled")).toBe("true");
-    expect(whatsapp?.hasAttribute("href")).toBe(false);
+    const waiting = screen.getByRole("button", { name: /WhatsApp/ });
+    expect((waiting as HTMLButtonElement).disabled).toBe(true);
     fireEvent.keyDown(window, { key: "a" });
     const href = screen
       .getByRole("link", { name: /WhatsApp/ })

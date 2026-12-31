@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { CopyButton } from "@/components/shared/copy-button";
 import { ShareButton } from "@/components/shared/share-button";
-import { buttonClasses } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { cx } from "@/components/ui/cx";
 import { siteConfig } from "@/config/site";
 import { SHARE_TEXT, shareMessage, takeUrl } from "@/domain/share-code";
@@ -37,20 +37,26 @@ export function ShareActions({ take }: { take: Take }) {
       aria-label="Compartir tu ritmo"
       className="flex flex-wrap items-center gap-2"
     >
-      <a
-        href={empty ? undefined : whatsappUrl(shareMessage(url))}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-disabled={empty || undefined}
-        className={cx(
-          buttonClasses({ variant: "primary" }),
-          "share-whatsapp",
-          empty && "pointer-events-none opacity-50",
-        )}
-      >
-        <MessageCircle aria-hidden />
-        Mandar por WhatsApp
-      </a>
+      {empty ? (
+        // Nothing to send yet: a disabled button, since a link without an address is not a link.
+        <Button disabled className="share-whatsapp">
+          <MessageCircle aria-hidden />
+          Mandar por WhatsApp
+        </Button>
+      ) : (
+        <a
+          href={whatsappUrl(shareMessage(url))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cx(
+            buttonClasses({ variant: "primary" }),
+            "share-whatsapp",
+          )}
+        >
+          <MessageCircle aria-hidden />
+          Mandar por WhatsApp
+        </a>
+      )}
       {webShare ? (
         <ShareButton
           disabled={empty}

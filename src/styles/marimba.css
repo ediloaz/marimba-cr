@@ -1,0 +1,366 @@
+/*
+ * The instrument: rosewood bars with grain, brass-gold resonators, cords through the nodes and a warm light from
+ * above. Wood is wood in both themes; only the room around it changes.
+ */
+:root {
+  --wood-light: light-dark(#c7804a, #b9733f);
+  --wood-mid: light-dark(#9a5127, #8a4520);
+  --wood-dark: light-dark(#6a3014, #5a270f);
+  --wood-ink: #fff3df;
+  --frame-light: #6f3f21;
+  --frame-dark: #331a0c;
+  --cord: light-dark(#5b3a1e, #d9bf8f);
+  --tropical: light-dark(#13703a, #5fd38d);
+  /* White text on it keeps 5:1 in both themes. */
+  --tropical-fill: #15803d;
+  --stage-glow: light-dark(rgb(245 158 11 / 0.2), rgb(245 158 11 / 0.13));
+  --stage-floor: light-dark(rgb(68 32 8 / 0.28), rgb(0 0 0 / 0.6));
+  /* Long grain along the bar: high frequency across, low along. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='640'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75 0.011' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.1 0 0 0 0 0.03 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .marimba-stage {
+    position: relative;
+    padding-block: 1.5rem 2.25rem;
+    background: radial-gradient(
+      60% 58% at 50% 42%,
+      var(--stage-glow),
+      transparent 72%
+    );
+  }
+
+  .marimba {
+    --bar-max: clamp(12rem, min(62vw, 50dvh), 21rem);
+    --tube-max: clamp(4.5rem, min(24vw, 20dvh), 9.5rem);
+    --gap: clamp(0.3rem, 1.3vw, 0.8rem);
+    position: relative;
+    isolation: isolate;
+    margin-inline: auto;
+    max-width: 56rem;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Soft shadow on the floor under the resonators. */
+  .marimba::after {
+    content: "";
+    position: absolute;
+    inset: auto 6% -1.4rem;
+    z-index: -1;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--stage-floor), transparent);
+    filter: blur(6px);
+  }
+
+  .marimba-bars {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--gap);
+    height: var(--bar-max);
+    padding-inline: calc(var(--gap) / 2);
+    touch-action: none;
+  }
+
+  .marimba-cords {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .marimba-cords line {
+    stroke: var(--cord);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.85;
+  }
+
+  .marimba-bar {
+    position: relative;
+    z-index: 1;
+    height: calc(var(--bar-max) * var(--length));
+    overflow: hidden;
+    border-radius: 0.6rem / 0.9rem;
+    color: var(--wood-ink);
+    cursor: pointer;
+    background:
+      radial-gradient(130% 42% at 50% 0%, rgb(255 236 205 / 0.26), transparent),
+      linear-gradient(
+        90deg,
+        rgb(36 12 0 / 0.42),
+        transparent 20%,
+        transparent 76%,
+        rgb(36 12 0 / 0.5)
+      ),
+      var(--grain) var(--grain-x, 0) 0 / 100% 100%,
+      linear-gradient(
+        180deg,
+        var(--wood-light),
+        var(--wood-mid) 52%,
+        var(--wood-dark)
+      );
+    background-blend-mode: normal, normal, multiply, normal;
+    box-shadow:
+      inset 0 1px 0 rgb(255 236 210 / 0.5),
+      inset 0 -3px 0 rgb(36 12 0 / 0.38),
+      0 1px 1px rgb(0 0 0 / 0.3),
+      0 16px 24px -14px rgb(30 10 0 / 0.7);
+    transition: filter var(--motion-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .marimba-bar:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .marimba-bar:hover {
+      filter: brightness(1.07) saturate(1.05);
+    }
+  }
+
+  .marimba-flash {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--x, 50%) var(--y, 45%),
+      rgb(255 238 196 / 0.95),
+      rgb(255 196 104 / 0.4) 32%,
+      transparent 68%
+    );
+    mix-blend-mode: screen;
+  }
+
+  /* Where the cord goes through the bar. */
+  .marimba-node {
+    position: absolute;
+    left: 50%;
+    width: 0.45rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: radial-gradient(circle at 40% 35%, #f3dcae, #6b4220 70%);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
+  }
+
+  .marimba-node-top {
+    top: 22%;
+  }
+
+  .marimba-node-bottom {
+    top: 78%;
+  }
+
+  /* Between the two nodes, where a player strikes. */
+  .marimba-label {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    translate: -50% -50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-display);
+    font-size: clamp(0.8rem, 3.3vw, 1.15rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 1px rgb(36 12 0 / 0.55);
+  }
+
+  .marimba-octave {
+    font-size: 0.62em;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  .marimba-dot {
+    width: 0.42rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: oklch(0.84 0.15 var(--hue));
+    box-shadow: 0 0 8px oklch(0.84 0.15 var(--hue) / 0.8);
+  }
+
+  /* Below the lower node. */
+  .marimba-key {
+    position: absolute;
+    top: 89%;
+    left: 50%;
+    translate: -50% -50%;
+    min-width: 1.45rem;
+    padding: 0.18rem 0.3rem;
+    border-radius: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    background: rgb(28 10 0 / 0.28);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 236 210 / 0.38),
+      0 1px 0 rgb(255 236 210 / 0.15);
+  }
+
+  /* Touch-only screens have no keys to show. */
+  @media (hover: none) and (pointer: coarse) {
+    .marimba-key {
+      display: none;
+    }
+  }
+
+  .marimba-ripple {
+    position: absolute;
+    z-index: 2;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 2px solid rgb(255 206 122 / 0.85);
+    box-shadow:
+      0 0 22px rgb(255 178 76 / 0.5),
+      inset 0 0 14px rgb(255 206 122 / 0.35);
+    opacity: 0;
+  }
+
+  .marimba-rail {
+    position: relative;
+    z-index: 1;
+    height: clamp(0.65rem, 1.8vw, 0.95rem);
+    margin-top: clamp(0.5rem, 1.6vw, 0.9rem);
+    border-radius: 0.4rem;
+    background:
+      var(--grain) 0 0 / 100% 100%,
+      linear-gradient(180deg, var(--frame-light), var(--frame-dark));
+    background-blend-mode: multiply, normal;
+    box-shadow:
+      inset 0 1px 0 rgb(255 222 180 / 0.3),
+      0 8px 14px -8px rgb(0 0 0 / 0.65);
+  }
+
+  .marimba-tubes {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--gap);
+    padding-inline: calc(var(--gap) / 2);
+  }
+
+  /* Cylinders lit from the left, closed with a rounded cap like the gourds of the old marimbas. */
+  .marimba-tube {
+    justify-self: center;
+    width: 52%;
+    height: calc(var(--tube-max) * var(--tube));
+    border-radius: 0 0 999px 999px / 0 0 1.1rem 1.1rem;
+    background: linear-gradient(
+      90deg,
+      #5a3a10,
+      #b88a35 24%,
+      #f2d58f 40%,
+      #c89a42 56%,
+      #7d5516 84%,
+      #4d310c
+    );
+    box-shadow:
+      inset 0 6px 6px -4px rgb(0 0 0 / 0.55),
+      0 12px 18px -12px rgb(0 0 0 / 0.6);
+  }
+
+  .take-roll {
+    --dot: 0.7rem;
+    position: relative;
+    height: 5.25rem;
+    margin-top: 0.6rem;
+    border-radius: var(--radius-lg);
+    background:
+      repeating-linear-gradient(
+          0deg,
+          transparent 0 calc((100% - var(--dot)) / 7 - 1px),
+          var(--color-line) calc((100% - var(--dot)) / 7 - 1px)
+            calc((100% - var(--dot)) / 7)
+        )
+        0 calc(var(--dot) / 2) / 100% calc(100% - var(--dot) / 2) no-repeat,
+      var(--color-sunken);
+    background-origin: content-box;
+    padding: 0.6rem 0.9rem;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .take-empty {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .take-dot {
+    position: absolute;
+    left: calc(0.9rem + var(--x) * (100% - 1.8rem - var(--dot)));
+    bottom: calc(0.6rem + var(--row) / 7 * (100% - 1.2rem - var(--dot)));
+    width: var(--dot);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: light-dark(
+      oklch(0.6 0.15 var(--hue)),
+      oklch(0.78 0.14 var(--hue))
+    );
+    box-shadow: 0 0 0 2px var(--color-sunken);
+    transition:
+      scale var(--motion-base) var(--ease-out),
+      box-shadow var(--motion-base) var(--ease-out);
+  }
+
+  .take-dot[data-active] {
+    scale: 1.6;
+    box-shadow:
+      0 0 0 2px var(--color-sunken),
+      0 0 12px 2px oklch(0.8 0.16 var(--hue) / 0.8);
+  }
+
+  .received-note {
+    border-left: 3px solid var(--tropical);
+    padding: 0.35rem 0 0.35rem 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .marimba-volume {
+    width: 7.5rem;
+    min-height: var(--spacing-control);
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .prose-content kbd {
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: var(--color-sunken);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+}
+
+/* Unlayered, so it wins over the brand fill of the button utilities. */
+.share-whatsapp {
+  background-color: var(--tropical-fill);
+  color: #ffffff;
+}
+
+.share-whatsapp:hover {
+  background-color: color-mix(in oklab, var(--tropical-fill) 84%, black);
+}

@@ -44,7 +44,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "Marimba de bolsillo",
-  shortName: "Marimba de bolsillo",
+  shortName: "Marimba",
   slug: "marimba-cr",
   description:
     "Tocá una marimba virtual gratis desde el celular o la compu, grabá tu ritmo y compartilo por WhatsApp.",

@@ -40,7 +40,7 @@ test("header and footer read the site configuration", () => {
   const banner = screen.getByRole("banner");
   expect(
     within(banner)
-      .getByRole("link", { name: siteConfig.shortName })
+      .getByRole("link", { name: siteConfig.name })
       .getAttribute("href"),
   ).toBe("/");
   expect(within(banner).getByRole("group", { name: "Tema" })).toBeDefined();

@@ -76,8 +76,8 @@ describe("indexing", () => {
     expect(isIndexableBuild(indexing, env)).toBe(expected);
   });
 
-  test("the template ships with indexing off", () => {
-    expect(siteConfig.seo.indexing).toBe(false);
+  test("the published site asks to be indexed", () => {
+    expect(siteConfig.seo.indexing).toBe(true);
   });
 
   test.each([

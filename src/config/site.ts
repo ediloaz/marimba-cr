@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
     title: "Marimba virtual online | Tocá gratis desde tu celular",
     description:
       "Marimba virtual gratis: tocala con el teclado, el mouse o los dedos desde tu celular. Grabá tu ritmo y compartilo por WhatsApp. Hecha en Costa Rica.",
-    indexing: false,
+    indexing: true,
   },
   footerLinks: [{ label: "Más herramientas", href: "https://ediloaz.com" }],
   features: { themeToggle: true, share: true },
